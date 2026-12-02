@@ -22,3 +22,17 @@ def deepest_path(paths):
             max_depth = depth
             best_path = path
     return best_path
+
+def human_size(n_bytes):
+    if n_bytes < 1024:
+        return f"{n_bytes} Б"
+    
+    units = ["КБ", "МБ", "ГБ", "ТБ"]
+    size = n_bytes
+    
+    for unit in units:
+        size /= 1024.0
+        if size < 1024.0 or unit == units[-1]:
+            return f"{size:.1f} {unit}"
+
+
