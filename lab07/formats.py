@@ -48,3 +48,18 @@ def parse_settings(lines):
                 current_list = None
                 result[key] = _cast_value(val_str)
     return result
+
+def merge_by_key(rows, extra, key='id'):
+    result = []
+    for row in rows:
+        new_row = row.copy()
+        row_key = str(new_row.get(key))
+        if row_key in extra:
+            for k, v in extra[row_key].items():
+                if k not in new_row:
+                    new_row[k] = v
+        result.append(new_row)
+    return result
+
+def records_to_json(records):
+    return json.dumps(records, sort_keys=True, indent=2, ensure_ascii=False)
